@@ -60,10 +60,7 @@ a.datas = [e for e in a.datas if _ships(e[0])]
 # The C++ runtime stays the system's, like glibc: the system's graphics drivers (Mesa) are loaded into this process and
 # a newer distribution's are built against its newer libstdc++; with Ubuntu 22.04's copy loaded first they fail to load
 # ("Could not initialize GLX" on Ubuntu 24.04). Every distribution newer than the build's has a newer, compatible one.
-# libexpat stays the system's too (Python's pyexpat uses it): built on a newer distribution, the bundled copy is the one
-# that raises the program's minimum glibc (Debian 12's needs 2.36, which would leave Ubuntu 22.04 out), while every
-# Linux has libexpat1 already.
-_SYSTEM_RUNTIME = ("libstdc++.so", "libgcc_s.so", "libexpat.so")
+_SYSTEM_RUNTIME = ("libstdc++.so", "libgcc_s.so")
 a.binaries = [b for b in a.binaries if not os.path.basename(b[0]).startswith(_SYSTEM_RUNTIME)]
 pyz = PYZ(a.pure)  # noqa: F821
 

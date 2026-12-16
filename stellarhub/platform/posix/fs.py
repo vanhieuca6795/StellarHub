@@ -25,11 +25,9 @@ def _under(path, root):
 def _partitions(all_=False):
     try:
         import psutil
-        parts = psutil.disk_partitions(all=all_)
+        return psutil.disk_partitions(all=all_)
     except Exception:  # noqa: BLE001  no psutil answer: no drives, never an error
         return []
-    # a file bind-mounted into the tree (containers: /etc/hostname, /etc/resolv.conf) is not a drive to offer or scan
-    return [p for p in parts if p.mountpoint == "/" or os.path.isdir(p.mountpoint)]
 
 
 def _skip(mount, fstype):
